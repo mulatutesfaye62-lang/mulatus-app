@@ -1,5 +1,6 @@
-const CACHE = "mulatus-app-v1";
+const CACHE = "mulatus-app-v2";
 const FILES = ["./", "./index.html", "./manifest.json", "./icon.svg"];
+const CDN = "https://cdn.jsdelivr.net/";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)));
@@ -16,14 +17,19 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") return;
+  const req = event.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin && !req.url.startsWith(CDN)) return;
   event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        const copy = response.clone();
-        caches.open(CACHE).then((cache) => cache.put(event.request, copy));
-        return response;
+    fetch(req)
+      .then((res) => {
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((cache) => cache.put(req, copy));
+        }
+        return res;
       })
-      .catch(() => caches.match(event.request).then((r) => r || caches.match("./index.html")))
+      .catch(() => caches.match(req).then((r) => r || caches.match("./index.html")))
   );
 });
