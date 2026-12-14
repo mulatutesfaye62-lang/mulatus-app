@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mulatu's App – CS Mentor AI</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Arial,sans-serif;background:#0f172a;color:#f1f5f9;line-height:1.5}
+    header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#1e293b}
+    header h1{font-size:18px}
+    button{cursor:pointer;border:0;border-radius:8px;padding:10px 16px;font-size:15px}
+    #langBtn{background:#334155;color:#fff}
+    .hero{text-align:center;padding:48px 20px}
+    .hero h2{font-size:28px;margin-bottom:12px}
+    .hero p{color:#cbd5e1;margin-bottom:24px}
+    .cta{background:#22c55e;color:#04210f;font-weight:bold}
+    .features{display:grid;gap:14px;padding:0 16px 32px;max-width:900px;margin:auto}
+    @media(min-width:700px){.features{grid-template-columns:repeat(3,1fr)}}
+    .card{background:#1e293b;border-radius:12px;padding:18px}
+    .card h3{margin-bottom:6px;font-size:17px}
+    .card p{color:#cbd5e1;font-size:14px}
+    footer{text-align:center;padding:18px;color:#94a3b8;font-size:13px}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mulatu's App</h1>
+    <button id="langBtn" onclick="toggleLang()">Afaan Oromoo</button>
+  </header>
+
+  <section class="hero">
+    <h2 id="title"></h2>
+    <p id="subtitle"></p>
+    <button class="cta" id="cta" onclick="alert('Coming soon / Dhiyeenyatti')"></button>
+  </section>
+
+  <section class="features">
+    <div class="card"><h3 id="f1t"></h3><p id="f1d"></p></div>
+    <div class="card"><h3 id="f2t"></h3><p id="f2d"></p></div>
+    <div class="card"><h3 id="f3t"></h3><p id="f3d"></p></div>
+  </section>
+
+  <footer>© 2026 Mulatu's App</footer>
+
+  <script>
+    const text = {
+      en: {
+        btn: "Afaan Oromoo",
+        title: "CS Mentor AI",
+        subtitle: "Your personal Computer Science mentor. Learn, build projects and grow your career.",
+        cta: "Start Learning",
+        f1t: "AI Mentor", f1d: "Ask questions and get clear explanations.",
+        f2t: "Projects", f2d: "Build real projects from beginner to advanced.",
+        f3t: "Roadmap", f3d: "Follow a learning path made for you."
+      },
+      om: {
+        btn: "English",
+        title: "CS Mentor AI",
+        subtitle: "Gorsaa Saayinsii Kompiitaraa dhuunfaa kee. Baradhu, pirojektoota hojjedhu, hojii kee guddisi.",
+        cta: "Barachuu Jalqabi",
+        f1t: "Gorsaa AI", f1d: "Gaaffii gaafadhu, ibsa ifa ta'e argadhu.",
+        f2t: "Pirojektoota", f2d: "Pirojektoota dhugaa jalqabaa hanga olaanaatti hojjedhu.",
+        f3t: "Daandii Barnootaa", f3d: "Karaa barnootaa siif qophaa'e hordofi."
+      }
+    };
+    let lang = localStorage.getItem("lang") || "en";
+    function render(){
+      const t = text[lang];
+      document.documentElement.lang = lang === "om" ? "om" : "en";
+      document.getElementById("langBtn").textContent = t.btn;
+      for (const id of ["title","subtitle","cta","f1t","f1d","f2t","f2d","f3t","f3d"]) {
+        document.getElementById(id).textContent = t[id];
+      }
+    }
+    function toggleLang(){
+      lang = lang === "en" ? "om" : "en";
+      localStorage.setItem("lang", lang);
+      render();
+    }
+    render();
+  </script>
+</body>
+</html>
